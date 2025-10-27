@@ -1,0 +1,146 @@
+.container {
+  min-height: calc(100vh - 144px);
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.content {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+  word-wrap: break-word;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.highlight {
+  font-size: 1.2rem;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--gray), var(--light-gray));
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--white);
+  margin: 0;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--gray);
+  padding-bottom: 0.5rem;
+}
+
+.section p {
+  color: var(--light-gray);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.dataList {
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.dataList li {
+  color: var(--light-gray);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.dataList strong {
+  color: var(--white);
+}
+
+.dataList a {
+  color: var(--white);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.dataList a:hover {
+  color: var(--light-gray);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.link {
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--gray);
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  background-color: var(--white);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.location {
+  color: var(--light-gray);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gray);
+  text-align: center;
+}
+
+.note {
+  color: var(--light-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .content {
+    padding: 0 1rem;
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .highlight {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+}
