@@ -3,33 +3,49 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { calculateReadingTime, truncateText, getImageUrl } from '@/lib/utils';
 import styles from './blog.card.module.css';
 
-export default function BlogCard({ title, body, id }) {
+export default function BlogCard({ title, body, id, tags = [] }) {
     const [imageError, setImageError] = useState(false);
+    const readingTime = calculateReadingTime(body);
+    const excerpt = truncateText(body, 140);
 
     return (
-        <Link href={`/${id}`} className={styles.card}>
-            <div className={styles.cardImage}>
-                {imageError ? (
-                    <div className={styles.fallbackImage}>
-                        <span>Blog {id}</span>
+        <article className={styles.card}>
+            <Link href={`/${id}`} className={styles.cardLink}>
+                <div className={styles.cardImage}>
+                    {imageError ? (
+                        <div className={styles.fallbackImage}>
+                            <span>Blog {id}</span>
+                        </div>
+                    ) : (
+                        <Image
+                            src={getImageUrl(id, 200, 200)}
+                            alt={title}
+                            width={120}
+                            height={120}
+                            onError={() => setImageError(true)}
+                            loading="lazy"
+                            className={styles.image}
+                        />
+                    )}
+                </div>
+                <div className={styles.cardBody}>
+                    <div className={styles.meta}>
+                        <span className={styles.readingTime}>{readingTime}</span>
                     </div>
-                ) : (
-                    <Image
-                        src={`https://picsum.photos/96/100?random=${id}`}
-                        alt={title}
-                        width={96}
-                        height={100}
-                        onError={() => setImageError(true)}
-                        loading="lazy"
-                    />
-                )}
-            </div>
-            <div className={styles.cardBody}>
-                <h3>{title}</h3>
-                <p>{body}</p>
-            </div>
-        </Link>
+                    <h2 className={styles.title}>{title}</h2>
+                    <p className={styles.excerpt}>{excerpt}</p>
+                    {tags.length > 0 && (
+                        <div className={styles.tags}>
+                            {tags.slice(0, 3).map((tag) => (
+                                <span key={tag} className={styles.tag}>{tag}</span>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </Link>
+        </article>
     );
 }

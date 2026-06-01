@@ -1,7 +1,7 @@
 import styles from './about.module.css';
 
 export const metadata = {
-    title: 'About | Teeny Tiny Blog App',
+    title: 'About',
     description: 'Learn about the developer behind this teeny tiny blog application.',
 };
 

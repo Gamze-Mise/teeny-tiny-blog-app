@@ -69,13 +69,13 @@
 
 .primaryButton {
   padding: 0.875rem 2rem;
-  background-color: var(--white);
-  color: var(--black);
+  background-color: var(--accent);
+  color: var(--white);
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
   transition: all 0.2s ease;
-  border: 2px solid var(--white);
+  border: 2px solid var(--accent);
   cursor: pointer;
   font-size: 1rem;
   font-family: inherit;
@@ -83,7 +83,7 @@
 
 .primaryButton:hover {
   background-color: transparent;
-  color: var(--white);
+  color: var(--accent);
   transform: translateY(-2px);
 }
 
